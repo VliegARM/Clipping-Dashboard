@@ -1,0 +1,101 @@
+{
+  "name": "ClientProgress",
+  "type": "object",
+  "title": "Client Progress",
+  "description": "Where a client's current piece of work sits in the production pipeline. Each stage change adds a new record so the history is preserved.",
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "description": "ID of the related Client record."
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "WAITING_FOR_FOOTAGE",
+        "FILMING",
+        "EDITING_SHORT_FORM",
+        "EDITING_LONG_FORM",
+        "DESIGNING_THUMBNAIL",
+        "IN_REVIEW",
+        "UPLOADING",
+        "PUBLISHED"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "purple",
+        "pink",
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "default": "WAITING_FOR_FOOTAGE",
+      "description": "Current pipeline stage."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "MANUAL",
+        "AI_DISCORD"
+      ],
+      "enumColors": [
+        "gray",
+        "purple"
+      ],
+      "default": "MANUAL",
+      "description": "How this stage was recorded."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Short note about the current stage."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the stage last changed."
+    }
+  },
+  "required": [
+    "clientId",
+    "stage"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

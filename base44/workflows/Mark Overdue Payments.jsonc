@@ -1,0 +1,45 @@
+{
+  "description": "Daily at 06:00 Europe/London: stores OVERDUE on unpaid payments whose due date has passed. The Money page also derives overdue from the due date, so a missed run changes nothing on screen.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 6 * * *",
+      "one_time_date": null,
+      "timezone": "Europe/London",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Mark Overdue Payments",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "mark_overdue_payments",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "mark_overdue": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/payments/mark-overdue",
+            "method": "POST"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Mark overdue payments",
+            "description": "Unpaid and past due only"
+          }
+        }
+      }
+    ]
+  }
+}

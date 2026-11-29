@@ -1,0 +1,72 @@
+{
+  "name": "TeamMember",
+  "type": "object",
+  "title": "Team Member",
+  "description": "An in-house production person assigned to a client, with their cost and planning capacity.",
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "description": "ID of the Client this team member works on."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "CHANNEL_MANAGER",
+        "SHORT_FORM_EDITOR",
+        "LONG_FORM_EDITOR",
+        "THUMBNAIL_DESIGNER"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "teal"
+      ],
+      "description": "Production role."
+    },
+    "name": {
+      "type": "string",
+      "description": "Team member name."
+    },
+    "monthlyCost": {
+      "type": "number",
+      "description": "Monthly cost of this team member, in whole currency units."
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this person is currently working with the agency."
+    },
+    "capacityClients": {
+      "type": "number",
+      "default": 3,
+      "description": "How many clients this person is planned to handle. A planning figure only."
+    }
+  },
+  "required": [
+    "name",
+    "role"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

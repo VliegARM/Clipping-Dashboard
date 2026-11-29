@@ -1,0 +1,92 @@
+{
+  "name": "IdeationMessage",
+  "type": "object",
+  "title": "Ideation Message",
+  "description": "One message inside an IdeationThread. Always query by threadId so only messages of a thread the user may open are returned.",
+  "properties": {
+    "threadId": {
+      "type": "string",
+      "description": "ID of the related IdeationThread record."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "USER",
+        "ASSISTANT",
+        "SYSTEM"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "description": "Who wrote the message."
+    },
+    "content": {
+      "type": "string",
+      "description": "Long text: the message body."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the message was sent."
+    }
+  },
+  "required": [
+    "threadId",
+    "role",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "ThumbnailSession",
+  "type": "object",
+  "title": "Thumbnail Session",
+  "description": "A thumbnail working session for one client. Readable by the whole team; only its creator or the owner can change it. Retained when the client is deleted: archive it instead.",
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "description": "ID of the related Client record."
+    },
+    "title": {
+      "type": "string",
+      "description": "Session title."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the session was started."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the session last changed."
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the session is archived and hidden from the active list."
+    }
+  },
+  "required": [
+    "clientId",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

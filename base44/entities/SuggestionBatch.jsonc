@@ -1,0 +1,97 @@
+{
+  "name": "SuggestionBatch",
+  "type": "object",
+  "title": "Suggestion Batch",
+  "description": "A generated set of titles or ideas for one client. A batch is only replaced when the operator explicitly asks to regenerate; never delete an existing batch on its own.",
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "description": "ID of the related Client record."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "TITLES",
+        "IDEAS"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "description": "What this batch contains."
+    },
+    "payload": {
+      "type": "string",
+      "description": "Long text holding structured JSON: the generated titles or ideas."
+    },
+    "sourceVideoIds": {
+      "type": "string",
+      "description": "Long text holding structured JSON: the videos the batch was generated from."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the batch was generated."
+    },
+    "generationVersion": {
+      "type": "number",
+      "description": "Incremented each time the batch is regenerated."
+    }
+  },
+  "required": [
+    "clientId",
+    "kind"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

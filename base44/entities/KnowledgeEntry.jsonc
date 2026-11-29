@@ -1,0 +1,99 @@
+{
+  "name": "KnowledgeEntry",
+  "type": "object",
+  "title": "Knowledge Entry",
+  "description": "What the system has learned from a working session, kept either globally or for one client. A clientId is required when scope is CLIENT_TITLES, CLIENT_IDEAS or CLIENT_THUMBNAILS; that pairing is enforced in the app logic.",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "THUMBNAIL_GLOBAL",
+        "VIDEO_GLOBAL",
+        "CLIENT_TITLES",
+        "CLIENT_IDEAS",
+        "CLIENT_THUMBNAILS"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "green"
+      ],
+      "description": "What the learning applies to. Scopes starting with CLIENT_ require a clientId."
+    },
+    "clientId": {
+      "type": "string",
+      "description": "ID of the related Client record. Required for CLIENT_TITLES, CLIENT_IDEAS and CLIENT_THUMBNAILS, empty for the global scopes."
+    },
+    "userInput": {
+      "type": "string",
+      "description": "Long text: what the operator asked for or corrected."
+    },
+    "learnedPrinciple": {
+      "type": "string",
+      "description": "Long text: the principle to apply next time."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the learning was captured."
+    }
+  },
+  "required": [
+    "scope",
+    "learnedPrinciple"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

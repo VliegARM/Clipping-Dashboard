@@ -1,0 +1,121 @@
+{
+  "name": "ThumbnailMessage",
+  "type": "object",
+  "title": "Thumbnail Message",
+  "description": "One message inside a ThumbnailSession, including the generated thumbnail image and its rating. Always query by sessionId.",
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "description": "ID of the related ThumbnailSession record."
+    },
+    "clientId": {
+      "type": "string",
+      "description": "ID of the session's Client, copied onto the message so its workspace and client are both on record."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "USER",
+        "ASSISTANT"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "description": "Who wrote the message."
+    },
+    "content": {
+      "type": "string",
+      "description": "Long text: the message body. For a generated image this holds the brief it was made from."
+    },
+    "imageUrl": {
+      "type": "string",
+      "description": "Optional image attached to the message, usually the generated thumbnail."
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Optional rating from 1 to 5."
+    },
+    "generationStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUESTED",
+        "PENDING",
+        "COMPLETE",
+        "ERROR"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "NOT_REQUESTED",
+      "description": "State of the thumbnail generation for this message."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the message was sent."
+    }
+  },
+  "required": [
+    "sessionId",
+    "role",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

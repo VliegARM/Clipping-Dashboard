@@ -1,0 +1,79 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "title": "Payment",
+  "description": "A setup or monthly payment owed by a client. Query by clientId, dueDate and status.",
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "description": "ID of the related Client record."
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount owed, in whole currency units."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "SETUP",
+        "MONTHLY"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "description": "Whether this is the one-off setup fee or a monthly fee."
+    },
+    "dueDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the payment is due."
+    },
+    "paidDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the payment was received, if it has been paid."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "PAID",
+        "OVERDUE"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "PENDING",
+      "description": "Payment state."
+    }
+  },
+  "required": [
+    "clientId",
+    "dueDate"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

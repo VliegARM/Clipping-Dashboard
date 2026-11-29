@@ -1,0 +1,145 @@
+{
+  "name": "Client",
+  "type": "object",
+  "title": "Client",
+  "description": "A personal brand the agency runs a channel for: plan, fees, onboarding details and standing strategy notes. This is the shared source record for payments, team members, progress, analytics snapshots, thumbnail sessions, client-scoped knowledge and suggestion batches. Those records are never deleted automatically with the client, so churn or archive the client instead of deleting it.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Client or personal brand name."
+    },
+    "channelUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Link to the client's main channel."
+    },
+    "channelThumbnail": {
+      "type": "string",
+      "format": "uri",
+      "description": "Image URL used as the channel avatar in the interface."
+    },
+    "channelSummary": {
+      "type": "string",
+      "description": "Long text: what the channel is about, audience and current positioning."
+    },
+    "offers": {
+      "type": "string",
+      "description": "Long text: what the client sells or promotes."
+    },
+    "contentStrategy": {
+      "type": "string",
+      "description": "Long text: the agreed content strategy for the channel."
+    },
+    "planType": {
+      "type": "string",
+      "enum": [
+        "TEAM_ONLY",
+        "PERSONAL_INVOLVED",
+        "CUSTOM"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink"
+      ],
+      "description": "How the agency works with this client."
+    },
+    "customPlanLabel": {
+      "type": "string",
+      "description": "Name of the custom plan when planType is CUSTOM."
+    },
+    "setupFee": {
+      "type": "number",
+      "default": 30000,
+      "description": "One-off onboarding fee, in whole currency units."
+    },
+    "monthlyFee": {
+      "type": "number",
+      "description": "Recurring monthly fee, in whole currency units."
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the engagement started."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "CHURNED"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "ACTIVE",
+      "description": "Whether the client is still being worked on. Churned clients and their history are retained."
+    },
+    "discordServerName": {
+      "type": "string",
+      "description": "Name of the Discord server used for this client's production."
+    },
+    "googleAccountEmail": {
+      "type": "string",
+      "format": "email",
+      "description": "Google account the client's channel assets live under.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Long text: internal notes about the client.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "AppSetting",
+  "type": "object",
+  "title": "App Setting",
+  "description": "Non-sensitive configuration only, one record per key. FOR DEVELOPERS: API keys, tokens, passwords, connection strings and signing secrets are FORBIDDEN here. They belong in Base44 Secrets and are read only inside server functions and server routes. Read and write are restricted to the OWNER.",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Unique setting key, e.g. youtube_publishing. Uniqueness is enforced by the app logic that writes settings."
+    },
+    "value": {
+      "type": "string",
+      "description": "Long text: the setting's value. Never a credential."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "GENERAL",
+        "INTEGRATION_STATUS",
+        "UI"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple"
+      ],
+      "default": "GENERAL",
+      "description": "What area of the app the setting belongs to."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the setting was last changed."
+    },
+    "updatedBy": {
+      "type": "string",
+      "description": "Who last changed the setting."
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

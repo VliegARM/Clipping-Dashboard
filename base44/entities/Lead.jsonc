@@ -1,0 +1,99 @@
+{
+  "name": "Lead",
+  "type": "object",
+  "title": "Lead",
+  "description": "A channel the agency is trying to sign. Money fields are what the deal is worth, in whole currency units.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Lead or channel name."
+    },
+    "channelUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Link to the lead's channel."
+    },
+    "notes": {
+      "type": "string",
+      "description": "What was discussed and what to do next.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TO_CONTACT",
+        "CONTACTED",
+        "IN_TALKS",
+        "CLOSED",
+        "LOST"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "TO_CONTACT",
+      "description": "Where the lead sits in outreach."
+    },
+    "upfrontCash": {
+      "type": "number",
+      "default": 0,
+      "description": "One-off cash the deal is expected to bring in."
+    },
+    "monthlyRecurring": {
+      "type": "number",
+      "default": 0,
+      "description": "Monthly recurring revenue the deal is expected to bring in."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the lead was added."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the lead last changed."
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

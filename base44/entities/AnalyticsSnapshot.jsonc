@@ -1,0 +1,76 @@
+{
+  "name": "AnalyticsSnapshot",
+  "type": "object",
+  "title": "Analytics Snapshot",
+  "description": "One day of channel performance for a client. Query by clientId and date. One snapshot per client per day: the manual form refuses a duplicate date.",
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "description": "ID of the related Client record."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day this snapshot covers."
+    },
+    "views": {
+      "type": "number",
+      "description": "Views on that day."
+    },
+    "subscribers": {
+      "type": "number",
+      "description": "Subscribers gained on that day."
+    },
+    "watchHours": {
+      "type": "number",
+      "description": "Watch hours on that day."
+    },
+    "impressionsCTR": {
+      "type": "number",
+      "description": "Impressions click-through rate, as a percentage."
+    },
+    "topVideos": {
+      "type": "string",
+      "description": "Long text holding structured JSON: the best performing videos for that day."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "MANUAL",
+        "YOUTUBE_SYNC"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "MANUAL",
+      "description": "How the snapshot was recorded: typed in by the owner, or written by the YouTube sync."
+    }
+  },
+  "required": [
+    "clientId",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

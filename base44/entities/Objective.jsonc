@@ -1,0 +1,102 @@
+{
+  "name": "Objective",
+  "type": "object",
+  "title": "Objective",
+  "description": "A daily task the team added for itself. Client reminders on the dashboard are derived from client and analytics records and are never stored here.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "What needs doing today."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional detail for whoever picks the task up."
+    },
+    "dueDate": {
+      "type": "string",
+      "format": "date",
+      "description": "The day this task is for."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "DONE"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "OPEN",
+      "description": "Whether the task is still open or completed."
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the task was completed."
+    },
+    "completedBy": {
+      "type": "string",
+      "description": "Name of the person who completed it."
+    },
+    "createdByName": {
+      "type": "string",
+      "description": "Name of the person who added the task."
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
